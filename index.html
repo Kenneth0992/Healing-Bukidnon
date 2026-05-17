@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bukidnon Medicinal Plants</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<nav class="main-navbar">
+  <img src="logo.png" class="navbar-logo" alt="Logo">
+  <div class="navbar-links">
+    <a href="index.html">Home</a>
+    <a href="plants.html">Plants</a>
+    <a href="about.html">About Us</a>
+    <a href="#" id="mapBtn" class="map-btn">Map</a>
+  </div>
+</nav>
+
+<!-- Para sa search -->
+<div class="search-container">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.35-4.35"></path>
+    </svg>
+    <input 
+      type="text" 
+      id="searchInput" 
+      class="search-input" 
+      placeholder="Search medicinal plants..." 
+    />
+  </div>
+</div>
+
+<style>
+  .search-container,
+  .search-results {
+    display: none !important;
+  }
+</style>
+
+<div id="searchResults" class="search-results" style="display: none;"></div>
+
+<div class="hero-heading">
+  <h1>
+    <!-- For flowers sa healing bukidnon animation -->
+    <svg class="flower-corner tl" width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="petalGradient" cx="50%" cy="50%">
+          <stop offset="0%" style="stop-color:#81c784;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#66bb6a;stop-opacity:0.95" />
+        </radialGradient>
+      </defs>
+      <g class="petals">
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient)" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient)" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient)" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient)" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient)" transform="rotate(288 50 50)"/>
+      </g>
+      ircle cx="50" cy="50" r="14" fill="#ffd700" opacity="0.9.9"/>
+      ircle cx="50" cy="50" r="10" fill="#fff9c4"4" opacity="0.95"/>
+      ircle cx="50" cy="50" r="6" fill="#"#ffeb3b"/>
+    </svg>
+    
+    <svg class="flower-corner tr" width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="petalGradient2" cx="50%" cy="50%">
+          <stop offset="0%" style="stop-color:#81c784;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#66bb6a;stop-opacity:0.95" />
+        </radialGradient>
+      </defs>
+      <g class="petals">
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient2)" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient2)" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient2)" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient2)" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient2)" transform="rotate(288 50 50)"/>
+      </g>
+      ircle cx="50" cy="50" r="14" fill="#ffffd700" opacity="0.9"/>
+      ircle cx="50" cy="50" r="10" fill="#fff9c4" opacityty="0.95"/>
+      ircle cx="50" cy="50" r="6" fill="#ffffeb3b"/>
+    </svg>
+    
+    Healing Bukidnon
+    
+    <svg class="flower-corner bl" width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="petalGradient3" cx="50%" cy="50%">
+          <stop offset="0%" style="stop-color:#81c784;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#66bb6a;stop-opacity:0.95" />
+        </radialGradient>
+      </defs>
+      <g class="petals">
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient3)" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient3)" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient3)" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient3)" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient3)" transform="rotate(288 50 50)"/>
+      </g>
+      ircle cx="50" cy="50" r="14" fill="#ffd700" opacity="="0.9"/>
+      ircle cx="50" cy="50" r="10" fill="#fff9c4" opacity="0.9595"/>
+      ircle cx="50" cy="50" r="6"6" fill="#ffeb3b"/>
+    </svg>
+    
+    <svg class="flower-corner br" width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="petalGradient4" cx="50%" cy="50%">
+          <stop offset="0%" style="stop-color:#81c784;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#66bb6a;stop-opacity:0.95" />
+        </radialGradient>
+      </defs>
+      <g class="petals">
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient4)" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient4)" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient4)" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient4)" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="20" rx="16" ry="28" fill="url(#petalGradient4)" transform="rotate(288 50 50)"/>
+      </g>
+      ircle cx="50" cy="50" r="14" fill="#ffd700" opacity="="0.9"/>
+      ircle cx="50" cy="50" r="10" fill="#fff9c4" opacity="0.9595"/>
+      ircle cx="50" cy="50" r="6"6" fill="#ffeb3b"/>
+    </svg>
+  </h1>
+</div>
+
+ <!--SLIDER BELOW MEN-->
+ <body>
+<div class="plant-carousel">
+  <button class="carousel-arrow left" type="button" tabindex="0" aria-label="Previous" onclick="event.stopPropagation();moveSlide(-1)">&#10094;</button>
+  <div class="carousel-track">
+    <div class="carousel-item active" onclick="window.location.href='lemongrass.html'" style="background-image: url('lemongrass.jpg');">
+      <div class="plant-label">
+        <span>Lemongrass</span>
+      </div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='guava.html'" style="background-image: url('guava.jpg');">
+      <div class="plant-label"><span>Guava</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='blumea.html'" style="background-image: url('blumea.jpg');">
+      <div class="plant-label"><span>Blumea</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='papaya.html'" style="background-image: url('papaya.webp');">
+      <div class="plant-label"><span>Papaya</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='artemisia.html'" style="background-image: url('artemisia.jpg');">
+      <div class="plant-label"><span>Artemisia</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='ginger.html'" style="background-image: url('ginger.webp');">
+      <div class="plant-label"><span>Ginger</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='tubatuba.html'" style="background-image: url('tubatuba.jpg');">
+      <div class="plant-label"><span>Tuba-tuba</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='bryophyllum.html'" style="background-image: url('bryophyllum.webp');">
+      <div class="plant-label"><span>Bryophyllum</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='hibiscus.html'" style="background-image: url('hibiscus.webp');">
+      <div class="plant-label"><span>Hibiscus</span></div>
+    </div>
+    <div class="carousel-item" onclick="window.location.href='mango.html'" style="background-image: url('mango.jpeg');">
+      <div class="plant-label"><span>Mango</span></div>
+    </div>
+  </div>
+  <button class="carousel-arrow right" type="button" tabindex="0" aria-label="Next" onclick="event.stopPropagation();moveSlide(1)">&#10095;</button>
+</div>
+
+<!--PARA SA MAP SA BUKIDNON-->
+<div id="mapModal" class="map-modal">
+  <div class="map-modal-content">
+    <button class="map-close" id="closeMap">&times;</button>
+    <h2 class="map-title">Bukidnon Province Map</h2>
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1015886.7299815916!2d124.28426607812499!3d7.883333299999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ff9c64a5e6ad47%3A0x4a7b8f3f2e7a8f0a!2sBukidnon!5e0!3m2!1sen!2sph!4v1698499999999!5m2!1sen!2sph" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p class="map-description">Bukidnon is a province in Northern Mindanao, Philippines, known for its rich biodiversity and indigenous medicinal plants.</p>
+  </div>
+</div>
+
+<!--PARA NI SA DESCRIPTION BAI-->
+<div class="description">
+  <h2>About Bukidnon Plants</h2>
+  <p>
+    Bukidnon is home to a variety of medicinal plants used by local communities 
+    for healing and wellness. Explore more about each plant and its benefits 
+    in our collection.
+  </p>
+</div>
+
+<!--PARA SA SLIDE SLIDE MEN-->
+<script>
+const carousel = document.querySelector('.plant-carousel');
+const track = document.querySelector('.carousel-track');
+let items = Array.from(document.querySelectorAll('.carousel-item'));
+let current = 0;
+let isMoving = false;
+let autoSlideInterval;
+let rafId = null;
+
+const TRANSITION_MS = 600;  
+const AUTO_SLIDE_DELAY = 4000;  
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function applyTrackPadding() {
+  if (!items.length) return;
+  const carouselRect = carousel.getBoundingClientRect();
+  const itemWidth = items[0].getBoundingClientRect().width || 320;
+  const pad = Math.max(0, (carouselRect.width / 2) - (itemWidth / 2));
+  track.style.paddingLeft = `${pad}px`;
+  track.style.paddingRight = `${pad}px`;
+}
+
+
+function setActive(idx, { instant = false } = {}) {
+  if (!items.length) return;
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+  
+  current = (idx + items.length) % items.length;
+  
+  rafId = requestAnimationFrame(() => {
+    items.forEach((item, i) => {
+      if (i === current) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+    
+    const activeItem = items[current];
+    const trackRect = track.getBoundingClientRect();
+    const activeRect = activeItem.getBoundingClientRect();
+    const carouselRect = carousel.getBoundingClientRect();
+    
+    const distanceFromTrackLeft = activeRect.left - trackRect.left;
+    let offset = distanceFromTrackLeft - (carouselRect.width / 2 - activeRect.width / 2);
+    
+    const maxOffset = Math.max(0, track.scrollWidth - carouselRect.width);
+    offset = clamp(offset, 0, maxOffset);
+    
+    if (instant) {
+      track.style.transition = 'none';
+      track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+      // Force reflow
+      void track.offsetHeight;
+      track.style.transition = '';
+    } else {
+      track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+    }
+    
+    rafId = null;
+  });
+}
+
+/* Smooth slide movement with locking */
+function moveSlide(dir) {
+  if (isMoving) return;
+  
+  isMoving = true;
+  const nextIndex = (current + dir + items.length) % items.length;
+  
+  setActive(nextIndex);
+  
+  // Use RAF for timing to sync with browser
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      isMoving = false;
+    }, TRANSITION_MS);
+  });
+  
+  resetAutoSlide();
+}
+
+/* Auto-slide functions */
+function startAutoSlide() {
+  stopAutoSlide();
+  autoSlideInterval = setInterval(() => {
+    if (!isMoving && document.visibilityState === 'visible') {
+      moveSlide(1);
+    }
+  }, AUTO_SLIDE_DELAY);
+}
+
+function stopAutoSlide() {
+  if (autoSlideInterval) {
+    clearInterval(autoSlideInterval);
+    autoSlideInterval = null;
+  }
+}
+
+function resetAutoSlide() {
+  stopAutoSlide();
+  startAutoSlide();
+}
+
+/* Attach arrow button handlers */
+function attachButtons() {
+  const leftArrows = document.querySelectorAll('.carousel-arrow.left');
+  const rightArrows = document.querySelectorAll('.carousel-arrow.right');
+  
+  leftArrows.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      moveSlide(-1);
+    }, { passive: false });
+  });
+  
+  rightArrows.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      moveSlide(1);
+    }, { passive: false });
+  });
+}
+
+/* Pause on hover/interaction */
+carousel.addEventListener('mouseenter', stopAutoSlide);
+carousel.addEventListener('mouseleave', startAutoSlide);
+carousel.addEventListener('touchstart', stopAutoSlide, { passive: true });
+carousel.addEventListener('touchend', () => {
+  setTimeout(startAutoSlide, 3000);
+}, { passive: true });
+
+/* Pause when tab is not visible */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    stopAutoSlide();
+  } else {
+    startAutoSlide();
+  }
+});
+
+function initCarousel() {
+  items = Array.from(document.querySelectorAll('.carousel-item'));
+  
+  if (items.length === 0) return;
+  
+  applyTrackPadding();
+  setActive(current, { instant: true });
+  attachButtons();
+  
+  // Start auto-slide after a brief delay
+  setTimeout(() => {
+    startAutoSlide();
+  }, 1000);
+}
+
+/* Initialize on load */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(initCarousel, 100);
+  });
+} else {
+  setTimeout(initCarousel, 100);
+}
+
+/* Optimized resize handler with debouncing */
+let resizeTimeout;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(() => {
+    applyTrackPadding();
+    setActive(current, { instant: true });
+  }, 200);
+}, { passive: true });
+
+/* Clean up on page unload */
+window.addEventListener('beforeunload', () => {
+  stopAutoSlide();
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+});
+
+// PARA SA MAPA
+document.addEventListener('DOMContentLoaded', function() {
+  const mapBtn = document.getElementById('mapBtn');
+  const mapModal = document.getElementById('mapModal');
+  const closeMap = document.getElementById('closeMap');
+
+  if (mapBtn) {
+    mapBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      mapModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  if (closeMap) {
+    closeMap.addEventListener('click', function() {
+      mapModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    });
+  }
+
+  if (mapModal) {
+    mapModal.addEventListener('click', function(e) {
+      if (e.target === mapModal) {
+        mapModal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && mapModal.classList.contains('show')) {
+      mapModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  });
+});
+
+// Para sa SEARCH functionality - FIXED VERSION
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+  const plantCards = document.querySelectorAll('.circle-card');
+
+  // Only run search if there are plant cards on this page
+  if (searchInput && searchResults && plantCards.length > 0) {
+    searchInput.addEventListener('input', function(e) {
+      const searchTerm = e.target.value.toLowerCase().trim();
+      
+      // If empty, hide badge and show all plants
+      if (searchTerm === '') {
+        searchResults.style.display = 'none';
+        plantCards.forEach(card => {
+          card.style.display = '';
+        });
+        return;
+      }
+
+      // Search through plants
+      let foundCount = 0;
+      plantCards.forEach(card => {
+        const label = card.querySelector('.circle-label');
+        const sciName = card.querySelector('.sci-name');
+        
+        const plantName = label ? label.textContent.toLowerCase() : '';
+        const scientificName = sciName ? sciName.textContent.toLowerCase() : '';
+        
+        if (plantName.includes(searchTerm) || scientificName.includes(searchTerm)) {
+          card.style.display = '';
+          foundCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Show results badge
+      searchResults.style.display = 'block';
+      
+      if (foundCount === 0) {
+        searchResults.textContent = 'No plants found';
+        searchResults.classList.add('no-results');
+      } else {
+        const plantWord = foundCount === 1 ? 'plant' : 'plants';
+        searchResults.textContent = `${foundCount} ${plantWord} found`;
+        searchResults.classList.remove('no-results');
+      }
+    });
+  } else if (searchInput && plantCards.length === 0) {
+    // If no plant cards exist, redirect search to plants page
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const searchTerm = e.target.value.trim();
+        if (searchTerm) {
+          window.location.href = `plants.html?search=${encodeURIComponent(searchTerm)}`;
+        }
+      }
+    });
+  }
+});
+
+</script>
+</body>
+</html>
